@@ -11,6 +11,7 @@
 | `pixelvideo` | Короткое видео в пиксель-арте по описанию сцены | `/pixelvideo` |
 | `openfilm` | Видео как веб-страница через OpenFilm: моушн, эксплейнеры, рендер | `/openfilm` |
 | `shorts-growth` | Чек-лист упаковки шортсов: превью, заголовок, описание, теги | «упакуй шортс» |
+| `voice-subtitles` | Субтитры точно под голос: время каждого слова из озвучки, текст из сценария. Стиль урока или шортса | «сделай субтитры под голос» |
 
 ## Установка (самый простой способ)
 
@@ -78,11 +79,61 @@ cp -R claude-skills-kit/skills/* ~/.claude/skills/
 
 Как запустить: во вкладке Code напиши «создай проект на Create T3 App с Tailwind, Prisma и NextAuth, запусти и открой в браузере». Claude сам выполнит команды и спросит только то, что нужно решить тебе.
 
-**Видео как код (HyperFrames от HeyGen):**
+### Видео: Remotion и HyperFrames
+
+**Remotion** — видео на React. Его авторы выпустили официальные скиллы: анимации, субтитры, звук, рендер. Во вкладке Code напиши:
+
+```text
+Поставь скиллы Remotion командой npx skills add remotion-dev/skills и скажи, что установилось.
+```
+
+**HyperFrames от HeyGen** — видео как HTML-страница, рендер в MP4:
 
 ```text
 /plugin install hyperframes@claude-plugins-official
 ```
+
+### Свой стиль роликов: 5 открытых скиллов
+
+Ролики с Claude похожи друг на друга, потому что все делают их по одному шаблону. Эти пять скиллов дают пять совсем разных стилей. Скопируй запрос во вкладку Code: Claude сам поставит скилл и сделает первый ролик.
+
+**1. Заставка на HyperFrames** (моушн-графика)
+
+```text
+Поставь скилы HyperFrames командой npx hyperframes skills update. Проверь, что есть Node.js 22 или новее и FFmpeg, если нет, поставь. Прочитай скил hyperframes и сделай 10-секундную заставку моего канала: название плавно появляется, фон медленно движется, тихая музыка. Покажи превью и сохрани MP4.
+```
+
+**2. Ролик одним планом** — [onetake](https://github.com/feitangyuan/onetake), без склеек, каждая сцена вырастает из прошлой
+
+```text
+Поставь скил onetake: git clone https://github.com/feitangyuan/onetake.git ~/.claude/skills/onetake. Прочитай его SKILL.md и сделай 15-секундный ролик о моём проекте одним планом, без склеек: каждая сцена вырастает из прошлой.
+```
+
+Бесплатен для личных и учебных роликов. Для заказов и бизнеса нужна платная версия onetake Pro.
+
+**3. Бумажный коллаж к фразе** — [gbro-collage-broll](https://github.com/pyang5166/gbro-collage-broll)
+
+```text
+Поставь скил: git clone https://github.com/pyang5166/gbro-collage-broll.git ~/.claude/skills/gbro-collage-broll. Прочитай SKILL.md, проверь, что нужно для запуска, и скажи, чего не хватает. Потом сделай 5-секундную вставку-коллаж к фразе из моего ролика: «Многие думают, что ИИ думает за тебя, а он просто зеркало».
+```
+
+Сам скилл бесплатный, но видео делает Gemini по ключу из Google AI Studio, а это оплата за каждый ролик. Скилл спрашивает «да» перед каждым шагом, лишних трат не будет.
+
+**4. Мультик кистью** — [ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase), акварель на p5.js
+
+```text
+Склонируй https://github.com/JohnHeibel/ClaudeAnimationBase в папку проекта и поставь зависимости (npm install). Прочитай ANIMATION_GUIDE.md и сделай 15-секундный мультик, где герой пытается поймать бабочку. Сначала покажи раскадровку, потом рисуй.
+```
+
+Без видеокарты акварель рисуется медленно, по несколько секунд на кадр. Тогда попроси Claude заменить акварельные заливки чем-то попроще.
+
+**5. 99 стилей кино** — [Lemo Opuscar](https://github.com/lemomo-ai/lemo-opuscar)
+
+```text
+Поставь плагин Lemo Opuscar: claude plugin marketplace add lemomo-ai/lemo-opuscar, потом claude plugin install lemo-opuscar@lemolab. Затем сделай 45-секундный фильм в стиле watercolor из Lemo Opuscar про моё дело. Тёплый голос рассказчика. Сначала проверь, что есть Node.js 20+, ffmpeg 7+ и Python 3.11+.
+```
+
+**Субтитры к любому из этих роликов** — наш скилл `voice-subtitles`: «сделай субтитры под голос в стиле shorts».
 
 **Документы, PDF, Excel, презентации** — официальные скиллы Anthropic: https://github.com/anthropics/skills. Чаще всего они уже доступны в приложении Claude, ставить отдельно не нужно.
 

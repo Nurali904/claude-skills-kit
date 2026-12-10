@@ -146,6 +146,7 @@ cp -R claude-skills-kit/skills/* ~/.claude/skills/
 | `openfilm` | Видео как веб-страница через OpenFilm: моушн, эксплейнеры, рендер | `/openfilm` |
 | `shorts-growth` | Чек-лист упаковки шортсов: превью, заголовок, описание, теги | «упакуй шортс» |
 | `voice-subtitles` | Субтитры точно под голос: время каждого слова из озвучки, текст из сценария | «сделай субтитры под голос» |
+| `voiceover` | **Бесплатная озвучка** на русском прямо на компьютере (Piper): 4 голоса, музыка под голос, без ElevenLabs и ключей | «озвучь этот текст» |
 
 ---
 
@@ -239,6 +240,8 @@ cp -R claude-skills-kit/skills/* ~/.claude/skills/
 ```text
 Поставь плагин Lemo Opuscar: claude plugin marketplace add lemomo-ai/lemo-opuscar, потом claude plugin install lemo-opuscar@lemolab. Затем сделай 45-секундный фильм в стиле watercolor из Lemo Opuscar про моё дело. Тёплый голос рассказчика. Сначала проверь, что есть Node.js 20+, ffmpeg 7+ и Python 3.11+.
 ```
+
+**Голос для ролика бесплатно** — наш `voiceover`: «напиши текст на 20 секунд и озвучь его скиллом voiceover, голос dmitri». Женский голос — `irina`.
 
 **Субтитры к любому ролику** — наш `voice-subtitles`: «сделай субтитры под голос в стиле shorts».
 
